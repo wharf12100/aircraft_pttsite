@@ -1,0 +1,141 @@
+:root{--bg:#000;--fg:#ddd;--muted:#aaa;--line:#555;--gold:#ffff37;--serif:"MingLiU","PingFang TC","Microsoft JhengHei",monospace}
+body,small,h4,button,input{font-family:Menlo,Consolas,"MingLiU","PingFang TC",monospace}
+body>header,.top,.meta,.stripe,.tools{background:#008;color:white;border:0}
+.logo{color:#ff5;letter-spacing:0;font-size:20px}.logo span{color:#eee;font-size:16px;font-weight:400}
+body>header{height:52px;padding:0 max(3vw,calc((100vw - 1080px)/2))}
+.status{top:52px;background:#000;border-bottom:1px solid #777}
+.status button,.tabs a,.tabs b,.primary,.detail-close{background:#ccc;color:#008;padding:3px 12px;font-weight:400;min-height:0}
+.tabs{display:flex;flex-wrap:wrap;gap:2px;margin-bottom:20px}
+.tabs a{background:#333;color:#ddd}
+.tabs a:last-child{margin-left:auto}
+.primary{padding:8px 16px;margin:8px 0}
+.primary:hover,.tabs a:hover,.status button:hover{background:#fff;color:#000}
+.board{max-width:1100px;padding:0 20px 5em;margin:auto}
+.notice{max-width:800px;margin:30px auto;padding:0 12px}
+.notice h1{font-size:clamp(26px,4vw,38px);margin:8px 0;color:white}
+.notice h2{margin:0;font-size:20px;color:#5ff}
+.notice p,.board>p,.wrap>p,aside p{color:#ccc}
+.stripe{padding:4px 12px}
+.row{padding:13px 12px;background:#111;border:0;margin:4px 0;color:#ddd}
+.row:hover,.row.active{background:#008;color:#fff}
+.row em,.row b,.sub,.back a,article a{color:#5ff}
+.wrap{padding-top:30px;max-width:830px}
+.meta{padding:12px 15px}
+.meta h1{font:normal clamp(21px,3vw,28px)/1.5 var(--serif);margin:4px 0;color:white}
+.meta .by{color:#ddd;padding:0;border:0}
+.meta h1:before,.meta .by:before{display:inline-block;content:"標題";font-size:16px;background:#ccc;color:#008;margin-right:12px;padding:0 6px}
+.meta .by:before{content:"署名"}
+article{color:#ddd}
+.next{background:#008;color:white;font:normal 20px/1.6 var(--serif);padding:14px 16px}
+.next small{color:#ff5}.next:hover{background:#00a;color:#fff}
+dialog{background:#000;border-left:1px solid #aaa}
+.person{background:#090909!important}.person:hover,.person.active{background:#008!important}
+input{background:#222;color:#fff}
+.tools{background:#000;font-size:14px}
+iframe{height:calc(100dvh - 105px)}
+@media(max-width:640px){
+.logo{font-size:16px;gap:4px}.logo span{font-size:12px}
+body>header{font-size:13px}nav{gap:10px}
+.board{padding:0 10px 4em}.notice{padding:0 6px}
+.row{font-size:15px;gap:8px;padding:12px 6px}.row small{white-space:nowrap;letter-spacing:0}
+.meta{padding:10px}.tabs a,.tabs b{padding:4px 9px}
+.tools{font-size:12px}.tools .primary{margin:0}
+iframe{height:calc(100dvh - 102px)}
+}
+@media(max-width:375px){.logo span{display:none}}
+
+.credits{color:#ffff37;margin:12px 0;font-size:16px}
+.meta .role,.meta .date{color:#ddd;font-size:15px}
+.others{margin:0 0 18px}
+.others h3{background:#008;color:#fff;padding:6px 12px;margin:0;font-size:18px}
+.person b{white-space:nowrap;font-weight:400}
+.person.seen b{color:#bbb}
+.person.unseen b{color:#ff5}
+.others .person small{display:none}
+.others .person span{min-width:0}
+
+.board .row.report.lit,.others .row.person.lit{background:#0000a0!important;color:#fff;box-shadow:inset 5px 0 #ff5}
+.row.lit b,.row.lit small{color:#ff5}.row.lit em{color:#fff}
+.row.report b,.row.lit b{white-space:nowrap}
+.row.report.lit:hover,.others .row.person.lit:hover{background:#0000ca!important}
+.skip-views{display:block;padding:12px;color:#5ff;border:1px solid #555}
+.skip-views small{display:block}
+@media(max-width:540px){.board .report{display:grid;grid-template-columns:1fr auto;padding:12px 14px}.board .report span{grid-column:1/-1;grid-row:2}.board .report b{grid-area:1/2}.others h3{font-size:16px}}
+
+.board .report{display:grid;grid-template-columns:82px minmax(270px,1fr) minmax(520px,55%);grid-template-rows:auto auto;column-gap:10px;row-gap:4px;align-items:center;padding:14px 12px}
+.board .report>small{grid-area:1/1;align-self:end}
+.board .report>b{grid-area:2/1;align-self:start}
+.board .report>span:not(.cast){grid-area:1/2/3/3;line-height:1.65}
+.board .report>.cast{grid-area:1/3/3/4;display:flex;justify-content:flex-end;align-items:flex-start;gap:0}
+.board .report .guest{display:flex;flex:0 0 calc(100% / 7);flex-direction:column;align-items:center;text-align:center;white-space:nowrap;gap:4px}
+.board .report .job{font-size:12px;line-height:1.4;color:#ccc}
+.board .report.lit .job,.board .report:hover .job{color:#eee}
+.board .guest strong{color:white;font-size:15px;line-height:1.3}
+@media(max-width:960px){
+.board .report{grid-template-columns:1fr auto;grid-template-rows:auto auto auto;gap:8px}
+.board .report>small{grid-area:1/1}.board .report>b{grid-area:1/2}
+.board .report>span:not(.cast){grid-area:2/1/3/3}
+.board .report>.cast{grid-area:3/1/4/3;justify-content:flex-start;flex-wrap:wrap;row-gap:12px;border-top:1px solid #ffffff40;padding-top:10px}
+.board .report .guest{flex-basis:calc(100% / 7)}
+}
+@media(max-width:600px){.board .report .guest{flex-basis:25%}.board .report .guest svg{width:30px;height:40px}}
+@media(max-width:350px){.board .report .guest{flex-basis:33.333%}}
+
+.homebtn{background:#ccc;color:#008;padding:2px 8px;white-space:nowrap}
+.homebtn:hover{background:white;color:#000}
+.fontpair{display:flex;gap:5px}
+.status button:disabled{color:#777;background:#444;cursor:default}
+.tools>span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tools>a{flex-shrink:0}
+.board .report em{line-height:1.65;margin-top:6px}
+@media(max-width:540px){
+body>header .logo span{display:none}
+.status{gap:6px;min-height:44px}
+.status button{padding:6px 5px;font-size:12px}
+.status small,#percent{font-size:11px;letter-spacing:0}
+.fontpair{gap:3px}
+.tools>span{display:none}
+}
+.board>.cast{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:14px 0;margin:20px 0;padding:18px 0;border-top:1px solid #555}
+.cast .guest{display:flex;flex-direction:column;align-items:center;text-align:center;gap:5px}
+.cast .job{font-size:13px;line-height:1.5;color:#ccc}
+.board a.row.report{display:grid;grid-template-columns:85px minmax(0,1fr) auto;grid-template-rows:auto;align-items:center}
+.board a.row.report>small,.board a.row.report>b,.board a.row.report>span:not(.cast){grid-area:auto;align-self:center}
+.row.person>svg{flex:none}
+.others .row.person{display:grid;grid-template-columns:36px minmax(0,1fr) auto;gap:10px;align-items:center}
+.others .row.person>small{display:none}
+body:has(main>iframe){height:100vh;height:100dvh;display:flex;flex-direction:column;overflow:hidden}
+body:has(main>iframe)>header{flex:none}
+main:has(>iframe){flex:1;min-height:0;display:flex;flex-direction:column}
+main>iframe{display:block;flex:1;width:100%;height:0;min-height:0}
+.tools{flex:none}
+@media(max-width:940px){.board>.cast{grid-template-columns:repeat(5,minmax(0,1fr))}}
+@media(max-width:540px){
+.board a.row.report{grid-template-columns:1fr auto;grid-template-rows:auto auto}
+.board a.row.report>span:not(.cast){grid-area:2/1/3/3}
+.board a.row.report>b{grid-area:1/2}
+.cast .job{font-size:12px}.cast .guest svg{height:40px;width:30px}
+.others .row.person{padding:12px 6px!important;gap:6px}
+.row.person em{font-size:13px}
+.login-cover,.login-story{grid-template-columns:minmax(0,1fr)}
+.login-box,.login-story__panel{min-width:0;max-width:100%}
+#toc .person{gap:5px;padding-left:3px!important}
+#toc .person small{display:none}
+}
+@media(max-width:389px){.board>.cast{grid-template-columns:repeat(6,minmax(0,1fr))}.cast .guest{grid-column:span 2}.cast .guest:last-child{grid-column:3/5}}
+
+.board .thanks{text-align:center;line-height:1.9;text-wrap:balance}.thanks strong{font-weight:700;color:#fff}
+
+article{display:flow-root}
+article figure[data-wrap]{float:right;clear:right;width:35%;max-width:265px;margin:.35em 0 .85em 1.35em}
+article figure[data-wrap] img{width:100%;height:auto}
+@media(max-width:600px){
+ article figure[data-wrap]{width:37%;margin:.35em 0 .55em .85em}
+}
+
+#papers{scroll-margin-top:58px;margin-top:18px}
+#findpaper{margin:8px 0;font-size:16px}
+.board .paper{display:grid;grid-template-columns:85px minmax(0,1fr) auto;gap:10px;align-items:center}
+.board .paper>span{font-family:"MingLiU","PMingLiU","Songti TC","Noto Serif TC",serif}
+.board .paper b{white-space:nowrap}
+@media(max-width:540px){.board .paper{grid-template-columns:1fr auto;gap:4px}.board .paper span{grid-area:2/1/3/3}}
